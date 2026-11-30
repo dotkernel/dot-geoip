@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace DotTest\GeoIP;
 
 use Dot\GeoIP\Service\LocationService;
-use org\bovigo\vfs\vfsStream;
-use org\bovigo\vfs\vfsStreamDirectory;
+use DotTest\GeoIP\Fixture\TemporaryDirectory;
 use RuntimeException;
 
+use function copy;
 use function date;
-use function file_get_contents;
+use function mkdir;
 use function sprintf;
 
 /**
@@ -20,23 +20,28 @@ trait CommonTrait
 {
     use DefaultsTrait;
 
-    protected vfsStreamDirectory $fileSystem;
+    protected string $temporaryDirectory;
     /** @var GeoIpConfig */
     protected array $config;
 
     protected function setUp(): void
     {
-        $this->fileSystem = vfsStream::setup('root', 0644, [
-            'data' => [
-                'geoip' => [
-                    sprintf('%s.mmdb', LocationService::DATABASE_ASN) => $this->getSampleData(),
-                ],
-            ],
-        ]);
+        $this->temporaryDirectory = TemporaryDirectory::create();
 
-        $this->config = $this->generateConfig(
-            sprintf('%s/data/geoip', $this->fileSystem->url())
-        );
+        $targetDir = sprintf('%s/data/geoip', $this->temporaryDirectory);
+        mkdir($targetDir, 0o777, true);
+
+        $target = sprintf('%s/%s.mmdb', $targetDir, LocationService::DATABASE_ASN);
+        if (! copy(sprintf('%s/sample.mmdb', __DIR__), $target)) {
+            throw new RuntimeException('Cannot copy the sample database.');
+        }
+
+        $this->config = $this->generateConfig($targetDir);
+    }
+
+    protected function tearDown(): void
+    {
+        TemporaryDirectory::remove($this->temporaryDirectory);
     }
 
     /**
@@ -73,15 +78,5 @@ trait CommonTrait
                 ],
             ],
         ];
-    }
-
-    protected function getSampleData(): string
-    {
-        $data = file_get_contents(sprintf('%s/sample.mmdb', __DIR__));
-        if ($data === false) {
-            throw new RuntimeException('Cannot read the sample database.');
-        }
-
-        return $data;
     }
 }

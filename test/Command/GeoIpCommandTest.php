@@ -7,6 +7,7 @@ namespace DotTest\GeoIP\Command;
 use Dot\GeoIP\Command\GeoIpCommand;
 use Dot\GeoIP\Service\LocationService;
 use DotTest\GeoIP\CommonTrait;
+use DotTest\GeoIP\Fixture\TemporaryDirectory;
 use InvalidArgumentException;
 use MaxMind\Db\Reader\Metadata;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -22,13 +23,8 @@ use function gzencode;
 use function ini_get;
 use function ini_set;
 use function is_dir;
-use function is_file;
 use function md5_file;
-use function mkdir;
-use function rmdir;
 use function sprintf;
-use function sys_get_temp_dir;
-use function uniqid;
 use function unlink;
 
 /**
@@ -38,6 +34,7 @@ class GeoIpCommandTest extends TestCase
 {
     use CommonTrait {
         setUp as commonSetUp;
+        tearDown as commonTearDown;
     }
 
     private static string $sourceDir;
@@ -50,22 +47,14 @@ class GeoIpCommandTest extends TestCase
             throw new RuntimeException('Cannot read the sample database.');
         }
 
-        self::$sourceDir = sprintf('%s/%s', sys_get_temp_dir(), uniqid('dot-geoip-test-'));
-        mkdir(self::$sourceDir);
+        self::$sourceDir = TemporaryDirectory::create();
         file_put_contents(self::$sourceDir . '/valid.mmdb.gz', gzencode($sample));
         file_put_contents(self::$sourceDir . '/invalid.mmdb.gz', gzencode('This is not a database.'));
     }
 
     public static function tearDownAfterClass(): void
     {
-        foreach (['valid.mmdb.gz', 'invalid.mmdb.gz'] as $file) {
-            if (is_file(self::$sourceDir . '/' . $file)) {
-                unlink(self::$sourceDir . '/' . $file);
-            }
-        }
-        if (is_dir(self::$sourceDir)) {
-            rmdir(self::$sourceDir);
-        }
+        TemporaryDirectory::remove(self::$sourceDir);
     }
 
     protected function setUp(): void
@@ -78,6 +67,8 @@ class GeoIpCommandTest extends TestCase
     protected function tearDown(): void
     {
         ini_set('memory_limit', $this->memoryLimit);
+
+        $this->commonTearDown();
     }
 
     public function testCommandHasNameAndOptions(): void

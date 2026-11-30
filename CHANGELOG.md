@@ -25,6 +25,7 @@
 ### Removed
 
 * Support for PHP 8.2
+* The dev dependency `mikey179/vfsstream`. The tests use a temporary directory on the real file system
 
 ### Fixed
 
