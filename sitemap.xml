@@ -2,26 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://docs.dotkernel.org/dot-geoip/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-geoip/v3/configuration/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-geoip/v3/installation/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-geoip/v3/manage-geolite2-database/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-geoip/v3/overview/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://docs.dotkernel.org/dot-geoip/v3/usage/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-geoip/v4/configuration/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-geoip/v4/installation/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-geoip/v4/manage-geolite2-database/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-geoip/v4/overview/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-geoip/v4/upgrading/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-geoip/v4/usage/</loc>
+         <lastmod>2026-12-08</lastmod>
     </url>
 </urlset>
